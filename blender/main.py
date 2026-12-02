@@ -226,11 +226,6 @@ lion.keyframe_insert(
     frame=120
 )
 
-# Linear movement for prototype
-if lion.animation_data and lion.animation_data.action:
-    for fc in lion.animation_data.action.fcurves:
-        for key in fc.keyframe_points:
-            key.interpolation = "LINEAR"
 
 
 # ======================================
