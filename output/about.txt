@@ -1,0 +1,3 @@
+##About Directory
+This Directory is for the actual videos created after joining the franes will be uploaded automaticaly by gitgub actions.
+##JAM
