@@ -304,21 +304,50 @@ scene.render.resolution_percentage = 100
 
 scene.render.image_settings.file_format = "PNG"
 
-# Save frames
-root = os.getcwd()
+
+# ======================================
+# RENDER AND SAVE FRAMES
+# ======================================
+
+import glob
+
+# Find project root from this Python file
+ROOT = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
 
 frame_dir = os.path.join(
-    root, "renders", "frames"
+    ROOT, "renders", "frames"
 )
 
 os.makedirs(frame_dir, exist_ok=True)
 
+# Configure output
 scene.render.filepath = os.path.join(
     frame_dir, "frame_"
 )
 
-# Render complete animation
+scene.render.image_settings.file_format = "PNG"
+scene.render.use_file_extension = True
+
+print("PROJECT ROOT:", ROOT, flush=True)
+print("FRAME DIRECTORY:", frame_dir, flush=True)
+print("STARTING ANIMATION RENDER...", flush=True)
+
+# Render animation
 bpy.ops.render.render(animation=True)
 
-print("ANIMAL KINGDOM RENDER COMPLETE")
+# Verify output
+frames = glob.glob(
+    os.path.join(frame_dir, "frame_*.png")
+)
+
+print("FRAMES GENERATED:", len(frames), flush=True)
+
+if len(frames) == 0:
+    raise RuntimeError(
+        "Blender finished without generating PNG frames."
+    )
+
+print("ANIMAL KINGDOM RENDER COMPLETE", flush=True)
 

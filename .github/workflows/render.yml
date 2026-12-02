@@ -28,6 +28,15 @@ jobs:
           blender --background \
             --python blender/main.py
 
+      - name: Verify rendered frames
+        run: |
+          echo "Checking rendered images..."
+          find renders/frames -type f -name '*.png'
+          COUNT=$(find renders/frames -type f -name '*.png' | wc -l)
+          echo "Total frames: $COUNT"
+          test "$COUNT" -gt 0
+
+
       - name: Convert frames to MP4
         run: |
           ffmpeg -y \
